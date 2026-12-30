@@ -31,3 +31,4 @@ Thumbs.db
 /test-results
 /database/e2e.sqlite
 /tests/e2e/.auth
+/.claude/

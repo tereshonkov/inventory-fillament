@@ -13,7 +13,7 @@ class StatsOverview extends StatsOverviewWidget
     public const TYPES = ['ПК', 'Ноутбук', 'Робоча станція', 'Монітор', 'ДБЖ', 'БФП'];
 
     /** Warehouses the stock is counted on. */
-    public const WAREHOUSES = ['Склад-327', 'Склад-915'];
+    public const WAREHOUSES = ['Склад', 'Склад-915'];
 
     protected static ?int $sort = 1;
 

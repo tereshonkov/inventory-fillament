@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\AssetIncomings\Pages;
 
-use App\Filament\Resources\AssetIncomings\AssetIncomingResource;
 use App\Enums\IncomingType;
+use App\Filament\Resources\AssetIncomings\AssetIncomingResource;
+use App\Models\Employee;
 use App\Models\Location;
 use App\Services\IncomingDocumentImporter;
 use Filament\Actions\Action;
@@ -37,19 +38,19 @@ class ListAssetIncomings extends ListRecords
                         ->directory('temp-imports'),
                     Select::make('custodian_id')
                         ->label('МВО')
-                        ->options(\App\Models\Employee::pluck('full_name', 'id'))
+                        ->options(Employee::pluck('full_name', 'id'))
                         ->searchable()
                         ->required(),
                     Select::make('location_id')
                         ->label('Локація')
-                        ->options(\App\Models\Location::pluck('name', 'id'))
-                        ->default(fn () => \App\Models\Location::where('name', 'Склад-327')->value('id'))
+                        ->options(Location::pluck('name', 'id'))
+                        ->default(fn () => Location::where('name', 'Склад')->value('id'))
                         ->required(),
                 ])
                 ->action(function (array $data): void {
                     $path = Storage::disk('local')->path($data['file']);
 
-                    $result = (new IncomingDocumentImporter())->import(
+                    $result = (new IncomingDocumentImporter)->import(
                         $path,
                         $data['custodian_id'],
                         $data['location_id'],
@@ -57,7 +58,7 @@ class ListAssetIncomings extends ListRecords
 
                     Notification::make()
                         ->title('Імпорт завершено')
-                        ->body("Створено: {$result['created']}" . (isset($result['skipped']) ? ", пропущено: {$result['skipped']}" : ''))
+                        ->body("Створено: {$result['created']}".(isset($result['skipped']) ? ", пропущено: {$result['skipped']}" : ''))
                         ->success()
                         ->send();
                 }),

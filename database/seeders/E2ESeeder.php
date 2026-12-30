@@ -70,7 +70,7 @@ class E2ESeeder extends Seeder
         ]);
 
         $room = Location::create(['name' => 'E2E Склад']);
-        $warehouse327 = Location::create(['name' => 'Склад-327']);
+        $warehouseMain = Location::create(['name' => 'Склад']);
         $warehouse915 = Location::create(['name' => 'Склад-915']);
 
         $laptop = AssetType::create(['name' => 'Ноутбук']);
@@ -107,7 +107,7 @@ class E2ESeeder extends Seeder
 
         // Stat-tile fixtures: balance assets on the two warehouses.
         Asset::factory()->count(2)->custodian($adminEmployee)->create([
-            'type_id' => $pc->getKey(), 'location_id' => $warehouse327->getKey(), 'name' => 'E2E ПК',
+            'type_id' => $pc->getKey(), 'location_id' => $warehouseMain->getKey(), 'name' => 'E2E ПК',
         ]);
         Asset::factory()->count(3)->custodian($adminEmployee)->create([
             'type_id' => $monitor->getKey(), 'location_id' => $warehouse915->getKey(), 'name' => 'E2E Монітор',
@@ -129,7 +129,7 @@ class E2ESeeder extends Seeder
         ]);
         // No location and no holder of its own: the composition shows the station's data.
         AssetComponent::factory()->for($station)->kind(ComponentKind::KEYBOARD)->create(['serial_number' => 'E2E-KB-SEED']);
-        AssetComponent::factory()->count(2)->for($station)->kind(ComponentKind::UPS)->create(['location_id' => $warehouse327->getKey()]);
+        AssetComponent::factory()->count(2)->for($station)->kind(ComponentKind::UPS)->create(['location_id' => $warehouseMain->getKey()]);
 
         // Editor's own workstation (phase 4: roles) with one monitor; the admin's station above is "foreign" for the editor.
         $ownStation = Asset::factory()->custodian($editorEmployee)->create([

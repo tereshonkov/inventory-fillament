@@ -70,12 +70,12 @@ test.describe('сторінка «Огляд майна»', () => {
         const stats = page.locator('.fi-wi-stats-overview').first();
 
         await expect(stats.getByText('Наявність на складах')).toBeVisible();
-        await expect(stats.getByText('Склад-327')).toBeVisible();
+        await expect(stats.getByText('Склад та Склад-915')).toBeVisible();
 
         const tiles = stats.locator('.fi-wi-stats-overview-stat');
         await expect(tiles).toHaveCount(6);
 
-        // Дані E2ESeeder: 2 ПК на Склад-327, 3 монітори на Склад-915; ноутбуків і робочих станцій на складах немає.
+        // Дані E2ESeeder: 2 ПК на Склад, 3 монітори на Склад-915; ноутбуків і робочих станцій на складах немає.
         const expected = [
             ['ПК', '2 шт'],
             ['Ноутбук', '0 шт'],
@@ -94,12 +94,12 @@ test.describe('сторінка «Огляд майна»', () => {
     test('плитки комплектуючих на складах окремо від плиток активів', async ({ page }) => {
         const block = page.locator('.fi-wi-stats-overview', { hasText: 'Комплектуючі на складах' });
 
-        await expect(block.getByText('Склад-327')).toBeVisible();
+        await expect(block.getByText('Склад та Склад-915')).toBeVisible();
 
         const tiles = block.locator('.fi-wi-stats-overview-stat');
         await expect(tiles).toHaveCount(5);
 
-        // Дані E2ESeeder: 1 несправний монітор на Склад-915, 2 ДБЖ на Склад-327.
+        // Дані E2ESeeder: 1 несправний монітор на Склад-915, 2 ДБЖ на Склад.
         const expected = [
             ['ПК (комплектуючі)', '0 шт'],
             ['Монітор (комплектуючі)', '1 шт'],

@@ -64,14 +64,14 @@ class StatsOverviewTest extends TestCase
 
     public function test_counts_only_balance_assets_of_the_listed_types_on_the_two_warehouses(): void
     {
-        $this->makeAssets(2, 'ПК', 'Склад-327');
+        $this->makeAssets(2, 'ПК', 'Склад');
         $this->makeAssets(1, 'ПК', 'Склад-915');
         $this->makeAssets(4, 'ПК', 'Каб. 101');                              // not a warehouse
-        $this->makeAssets(5, 'ПК', 'Склад-327', AssetStatus::REPAIR);       // not on balance
+        $this->makeAssets(5, 'ПК', 'Склад', AssetStatus::REPAIR);       // not on balance
         $this->makeAssets(1, 'Ноутбук', 'Склад-915');
-        $this->makeAssets(7, 'Принтер', 'Склад-327');                        // type is not listed
+        $this->makeAssets(7, 'Принтер', 'Склад');                        // type is not listed
         $this->makeAssets(2, 'ДБЖ', 'Склад-915');
-        $this->makeAssets(1, 'БФП', 'Склад-327');
+        $this->makeAssets(1, 'БФП', 'Склад');
 
         $this->assertSame([
             'ПК' => '3 шт',
@@ -100,15 +100,15 @@ class StatsOverviewTest extends TestCase
     public function test_tiles_keep_a_fixed_order(): void
     {
         // Created in a different order than displayed.
-        $this->makeAssets(1, 'Монітор', 'Склад-327');
-        $this->makeAssets(1, 'ПК', 'Склад-327');
+        $this->makeAssets(1, 'Монітор', 'Склад');
+        $this->makeAssets(1, 'ПК', 'Склад');
 
         $this->assertSame(['ПК', 'Ноутбук', 'Робоча станція', 'Монітор', 'ДБЖ', 'БФП'], array_keys($this->tiles()));
     }
 
     public function test_numbers_are_global_and_not_scoped_by_role(): void
     {
-        $this->makeAssets(3, 'ПК', 'Склад-327');                             // custodians of other employees
+        $this->makeAssets(3, 'ПК', 'Склад');                             // custodians of other employees
 
         $employee = Employee::factory()->create();
         $this->actingAs(User::factory()->editor($employee)->create());
@@ -118,7 +118,7 @@ class StatsOverviewTest extends TestCase
 
     public function test_stats_are_loaded_with_a_single_query(): void
     {
-        $this->makeAssets(2, 'ПК', 'Склад-327');
+        $this->makeAssets(2, 'ПК', 'Склад');
         $widget = Livewire::test(StatsOverview::class)->instance();
         $method = new ReflectionMethod($widget, 'getStats');
 
@@ -133,7 +133,7 @@ class StatsOverviewTest extends TestCase
         Livewire::test(StatsOverview::class)
             ->assertSee('Наявність на складах')
             ->assertSee('на балансі')
-            ->assertSee('Склад-327')
+            ->assertSee('Склад')
             ->assertSee('Склад-915');
     }
 }

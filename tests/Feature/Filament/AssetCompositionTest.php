@@ -113,10 +113,10 @@ class AssetCompositionTest extends TestCase
     {
         $asset = $this->workstation(['location_id' => Location::factory()->create(['name' => 'Кабінет станції'])->getKey()]);
         $component = AssetComponent::factory()->for($asset)->create([
-            'location_id' => Location::factory()->create(['name' => 'Склад-327'])->getKey(),
+            'location_id' => Location::factory()->create(['name' => 'Склад'])->getKey(),
         ]);
 
-        $this->assertSame('Склад-327', $component->effectiveLocationName());
+        $this->assertSame('Склад', $component->effectiveLocationName());
         $this->assertFalse($component->usesStationLocation());
     }
 
@@ -131,7 +131,7 @@ class AssetCompositionTest extends TestCase
     {
         $asset = $this->workstation();
         $keeper = Employee::factory()->create();
-        $warehouse = Location::factory()->create(['name' => 'Склад-327']);
+        $warehouse = Location::factory()->create(['name' => 'Склад']);
         $first = AssetComponent::factory()->for($asset)->kind(ComponentKind::MONITOR)->create([
             'holder_id' => $keeper->getKey(), 'description' => 'нотатка 1',
         ]);

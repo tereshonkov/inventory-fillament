@@ -65,7 +65,7 @@ class E2ESeederTest extends TestCase
         $this->seed(E2ESeeder::class);
 
         $this->assertSame(2, Asset::whereHas('type', fn ($q) => $q->where('name', 'ПК'))
-            ->whereHas('location', fn ($q) => $q->where('name', 'Склад-327'))
+            ->whereHas('location', fn ($q) => $q->where('name', 'Склад'))
             ->where('status', AssetStatus::BALANCE)->count());
     }
 }
