@@ -48,15 +48,15 @@ class ComponentsStockOverviewTest extends TestCase
 
     public function test_counts_components_on_the_two_warehouses_regardless_of_working_state(): void
     {
-        $this->make(1, ComponentKind::MONITOR, 'Склад-327');
+        $this->make(1, ComponentKind::MONITOR, 'Склад');
         $this->make(2, ComponentKind::MONITOR, 'Склад-915', working: false);
         $this->make(4, ComponentKind::MONITOR, 'Каб. 101');   // not a warehouse
         $this->make(5, ComponentKind::MONITOR, null);          // no location
-        $this->make(1, ComponentKind::PC, 'Склад-327');
+        $this->make(1, ComponentKind::PC, 'Склад');
         $this->make(1, ComponentKind::LAPTOP, 'Склад-915');
         $this->make(2, ComponentKind::UPS, 'Склад-915');
-        $this->make(3, ComponentKind::PRINTER, 'Склад-327');
-        $this->make(7, ComponentKind::MOUSE, 'Склад-327');     // kind has no tile
+        $this->make(3, ComponentKind::PRINTER, 'Склад');
+        $this->make(7, ComponentKind::MOUSE, 'Склад');     // kind has no tile
 
         $this->assertSame([
             'ПК (комплектуючі)' => '1 шт',
@@ -80,7 +80,7 @@ class ComponentsStockOverviewTest extends TestCase
 
     public function test_stats_are_loaded_with_a_single_query(): void
     {
-        $this->make(2, ComponentKind::MONITOR, 'Склад-327');
+        $this->make(2, ComponentKind::MONITOR, 'Склад');
         $widget = Livewire::test(ComponentsStockOverview::class)->instance();
         $method = new ReflectionMethod($widget, 'getStats');
 
@@ -94,7 +94,7 @@ class ComponentsStockOverviewTest extends TestCase
     {
         Livewire::test(ComponentsStockOverview::class)
             ->assertSee('Комплектуючі на складах')
-            ->assertSee('Склад-327')
+            ->assertSee('Склад')
             ->assertSee('Склад-915');
     }
 }
